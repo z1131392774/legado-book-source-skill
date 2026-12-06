@@ -116,6 +116,7 @@ customButton: false
 # 格式1 (简单): "分类名::url\n分类名::url"
 # 格式2 (可自定义样式或控件，用户要求时使用): 见`./references/discovery.md`
 # 必须使用{{page}}
+# 多行写法请用块标量 "|-"（strip 模式）；用 "|" 会保留末尾换行，Legado 会把它解析成一个空白发现分类
 exploreUrl: ""
 # 发现筛选规则，JSON格式
 exploreScreen: ""

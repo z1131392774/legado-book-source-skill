@@ -223,6 +223,10 @@ def save_book_source(
     host: str, port: int, source_json: dict, proxy: str | None = None
 ) -> dict:
     """保存书源到 Legado App，返回 API 响应"""
+    # 多行发现页末尾的换行会被 Legado 解析成空白分类（按 \n split 后多出空串），保存前去掉
+    if isinstance(source_json.get("exploreUrl"), str):
+        source_json = dict(source_json)
+        source_json["exploreUrl"] = source_json["exploreUrl"].rstrip("\r\n")
     url = f"http://{host}:{port}/saveBookSource"
     data = json.dumps(source_json, ensure_ascii=False).encode("utf-8")
     req = urllib.request.Request(
